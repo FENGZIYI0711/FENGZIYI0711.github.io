@@ -80,8 +80,8 @@ button svg, .actions svg, .location svg, #language svg {
 }
 .sidebar { position: sticky; top: 111px; }
 .sidebar img {
-  width: 184px; height: 184px; display: block; border-radius: 50%; object-fit: cover;
-  object-position: 50% 13%; border: 5px solid var(--paper); box-shadow: 0 0 0 1px var(--line);
+  width: 124px; height: auto; display: block; border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--line);
 }
 .personal h2 { font-size: 24px; margin-block: 21px 9px; }
 .personal p { font-size: 15px; line-height: 1.6; }
@@ -166,7 +166,7 @@ html[lang="zh-CN"] .stats a { font-size: 15px; }
   .bar { gap: 14px; }
   .bar nav { gap: 18px; }
   .home { grid-template-columns: 190px minmax(0,1fr); gap: 32px; }
-  .sidebar img { width: 155px; height: 155px; }
+  .sidebar img { width: 104px; }
   .stats a { font-size: 12px; }
 }
 @media (max-width: 820px) {
@@ -183,8 +183,8 @@ html[lang="zh-CN"] .stats a { font-size: 15px; }
   .bar nav a { padding-block: 12px; }
   .bar nav [aria-current]::after { display: none; }
   .home { display: block; padding-block: 26px 44px; }
-  .sidebar { position: static; display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 5px 20px; margin-bottom: 21px; }
-  .sidebar img { width: 110px; height: 110px; grid-row: 1 / 3; }
+  .sidebar { position: static; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 5px 20px; margin-bottom: 21px; }
+  .sidebar img { width: 78px; grid-row: 1 / 3; border-radius: 6px; }
   .personal h2 { font-size: 22px; margin: 0 0 4px; }
   .personal p { font-size: 14px; }
   .location { margin-top: 5px; font-size: 13px; gap: 6px; }
@@ -200,8 +200,8 @@ html[lang="zh-CN"] .stats a { font-size: 15px; }
 }
 @media (max-width: 580px) {
   .wrap { width: 90%; }
-  .sidebar { grid-template-columns: 93px 1fr; gap: 10px 16px; margin-bottom: 14px; }
-  .sidebar img { width: 93px; height: 93px; grid-row: 1; border-width: 3px; }
+  .sidebar { gap: 10px 16px; margin-bottom: 14px; }
+  .sidebar img { width: 68px; grid-row: 1; }
   .personal p { line-height: 1.4; }
   .actions { grid-column: 1 / -1; justify-content: space-around; gap: 6px; }
   #language { font-size: 13px; padding: 4px 8px; gap: 5px; }
