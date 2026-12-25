@@ -1,11 +1,16 @@
 main:
   - title: About
+    zh: 关于我
     url: /
-  - title: Research
-    url: /#research
   - title: Education
+    zh: 教育经历
     url: /#education
+  - title: Research
+    zh: 研究
+    url: /#research
   - title: Honors
+    zh: 荣誉
     url: /#honors
   - title: CV
+    zh: 简历
     url: /cv/

@@ -1,5 +1,6 @@
 ---
 layout: profile
+alternate: /zh/cv/
 title: "CV"
 permalink: /cv-json/
 author_profile: false

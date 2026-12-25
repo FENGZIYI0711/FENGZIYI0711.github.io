@@ -24,7 +24,13 @@
         "username": "",
         "url": ""
       }
-    ]
+    ],
+    "zh": {
+      "name": "冯子贻",
+      "label": "信息安全专业本科生",
+      "location": "中国北京",
+      "summary": "我主要研究 AI 系统，聚焦多模态大模型的分布式训练与优化。目前就读于北京科技大学高等工程师学院信息安全专业（卓越计划），将于 2027 年进入中国人民大学高瓴人工智能学院直接攻读博士学位。"
+    }
   },
   "work": [],
   "education": [
@@ -33,7 +39,11 @@
       "area": "Gaoling School of Artificial Intelligence",
       "studyType": "Direct-Entry Ph.D. Program",
       "startDate": "2027",
-      "incoming": true
+      "incoming": true,
+      "zh": {
+        "institution": "中国人民大学",
+        "area": "高瓴人工智能学院 · 直博"
+      }
     },
     {
       "institution": "University of Science and Technology Beijing (USTB)",
@@ -41,37 +51,48 @@
       "startDate": "2023",
       "endDate": "2027",
       "gpa": null,
-      "courses": []
+      "courses": [],
+      "zh": {
+        "institution": "北京科技大学",
+        "area": "高等工程师学院 · 信息安全专业（卓越计划）本科"
+      }
     }
   ],
   "awards": [
     {
       "title": "National Scholarship for Undergraduate Students",
-      "date": "2025–2026"
+      "date": "2025–2026",
+      "zh": "本科生国家奖学金"
     },
     {
-      "title": "USTB Outstanding Merit Student (优秀三好学生)",
-      "date": "2025–2026"
+      "title": "USTB Outstanding Merit Student",
+      "date": "2025–2026",
+      "zh": "北京科技大学优秀三好学生"
     },
     {
       "title": "Taihu Talent Dingfei Technology Scholarship (Specialized Scholarship)",
-      "date": "2025"
+      "date": "2025",
+      "zh": "太湖人才鼎飞科技奖学金（特种奖学金）"
     },
     {
-      "title": "USTB \"Outstanding Merit Student\"",
-      "date": "2024 & 2025"
+      "title": "USTB Outstanding Merit Student",
+      "date": "2024 & 2025",
+      "zh": "北京科技大学优秀三好学生"
     },
     {
       "title": "Taishan Steel Scholarship (Specialized Scholarship)",
-      "date": "2024"
+      "date": "2024",
+      "zh": "泰山钢铁奖学金（特种奖学金）"
     },
     {
       "title": "University Freshman Scholarship (Second Prize)",
-      "date": "2024"
+      "date": "2024",
+      "zh": "新生人民二等奖学金"
     },
     {
       "title": "USTB Advanced Individual in Social Practice",
-      "date": "2024"
+      "date": "2024",
+      "zh": "北京科技大学社会实践先进个人"
     }
   ],
   "skills": [
@@ -82,7 +103,10 @@
         "Python",
         "C/C++",
         "Verilog"
-      ]
+      ],
+      "zh": {
+        "name": "编程语言"
+      }
     },
     {
       "name": "Cybersecurity",
@@ -91,7 +115,15 @@
         "Web Security & Penetration Testing",
         "Cryptography & Protocol Analysis",
         "Reverse Engineering & Binary Exploitation"
-      ]
+      ],
+      "zh": {
+        "name": "网络安全",
+        "keywords": [
+          "Web 安全与渗透测试",
+          "密码学与协议分析",
+          "逆向工程与二进制漏洞利用"
+        ]
+      }
     },
     {
       "name": "Tools & Frameworks",
@@ -102,17 +134,28 @@
         "Docker",
         "Burp Suite",
         "GDB / Pwndbg"
-      ]
+      ],
+      "zh": {
+        "name": "工具与框架"
+      }
     }
   ],
   "languages": [
     {
       "language": "Chinese",
-      "fluency": "Native"
+      "fluency": "Native",
+      "zh": {
+        "language": "中文",
+        "fluency": "母语"
+      }
     },
     {
       "language": "English",
-      "fluency": "Professional Working Proficiency"
+      "fluency": "Professional Working Proficiency",
+      "zh": {
+        "language": "英文",
+        "fluency": "可作为工作语言"
+      }
     }
   ],
   "interests": [
@@ -124,7 +167,17 @@
         "Large Language Models",
         "Neural Network Architectures",
         "AI Security"
-      ]
+      ],
+      "zh": {
+        "name": "研究方向",
+        "keywords": [
+          "AI 系统",
+          "多模态大模型分布式训练与优化",
+          "大语言模型",
+          "神经网络架构",
+          "人工智能安全"
+        ]
+      }
     },
     {
       "name": "Security",
@@ -132,7 +185,15 @@
         "Capture The Flag (CTF)",
         "Vulnerability Analysis",
         "Secure System Design"
-      ]
+      ],
+      "zh": {
+        "name": "安全方向",
+        "keywords": [
+          "网络安全竞赛（CTF）",
+          "漏洞分析",
+          "安全系统设计"
+        ]
+      }
     }
   ],
   "references": [],
@@ -141,7 +202,13 @@
       "title": "SPADA: Shape-Aware Packing and Data Assignment for Hybrid-Attention Multimodal LLM Training",
       "venue": "ACM International Conference on Supercomputing (ICS 2027)",
       "summary": "Multimodal inputs with the same token count can take different amounts of time to process. SPADA predicts runtime from text lengths, image patch counts, and how linear attention splits sequences into chunks. It then packs and assigns samples to balance the workload across GPUs.",
-      "results": "On 16–64 NVIDIA H20 GPUs, SPADA improved end-to-end training throughput by 7–39% over length-based Worst-Fit Decreasing (WFD) packing. CPU planning took less than 0.9% of each training step."
+      "results": "On 16–64 NVIDIA H20 GPUs, SPADA improved end-to-end training throughput by 7–39% over length-based Worst-Fit Decreasing (WFD) packing. CPU planning took less than 0.9% of each training step.",
+      "zh": {
+        "title": "SPADA：面向混合注意力多模态大模型训练的形状感知序列打包与数据分配",
+        "venue": "已投稿至 ACM 国际超级计算大会（ICS 2027）",
+        "summary": "即使词元数量相同，不同图文样本的处理时间也可能相差很大。SPADA 根据文本长度、图像分块数量和线性注意力的分块方式预测计算耗时，再据此打包和分配样本，减少 GPU 之间的相互等待。",
+        "results": "在 16 至 64 张 NVIDIA H20 GPU 上，与按序列长度打包的 WFD 基线相比，SPADA 将端到端训练吞吐量提升了 7% 至 39%，CPU 调度开销低于单步训练时间的 0.9%。"
+      }
     }
   ],
   "publications": [],

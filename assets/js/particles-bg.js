@@ -23,7 +23,7 @@
     connectionDistance: 120,
     maxConnections: 3,
     speed: 0.3,
-    color: getComputedStyle(document.documentElement).getPropertyValue('--global-link-color').trim() || '#52adc8',
+    color: getComputedStyle(canvas).getPropertyValue('--global-link-color').trim() || '#52adc8',
     opacity: 0.15
   };
 

@@ -34,12 +34,16 @@ document.addEventListener('focusin', event => {
   if (!event.target.closest('.site-header')) setMenu(false);
 });
 
+const language = document.querySelector('#language');
 if (document.querySelector('#about')) {
   const sections = Array.from(nav.querySelectorAll('a'))
     .map(link => [link, document.querySelector(link.hash || '#about')])
     .filter(([link, section]) => section && (link.hash || link.pathname === location.pathname));
+  const anchors = Array.from(document.querySelectorAll('.content section[id]'));
   function highlight() {
     const active = sections.filter(([, section]) => section.getBoundingClientRect().top <= 120).pop();
+    const current = anchors.filter(section => section.getBoundingClientRect().top <= 120).pop();
+    language.hash = current ? current.id : '';
     for (const [link] of sections) {
       if (active && link === active[0]) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -49,3 +53,7 @@ if (document.querySelector('#about')) {
   window.addEventListener('scroll', highlight, { passive: true });
 }
 document.querySelector('#print-cv')?.addEventListener('click', () => window.print());
+
+language.addEventListener('click', () => {
+  try { localStorage.setItem('profile-language', language.lang); } catch {}
+});

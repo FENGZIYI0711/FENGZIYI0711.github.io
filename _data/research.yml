@@ -1,0 +1,62 @@
+topics:
+  - en: [AI systems, Distributed training and optimization for multimodal large language models.]
+    zh: [AI 系统, 多模态大模型的分布式训练与优化。]
+  - en: [Training efficiency, "Sequence packing, GPU load balancing and pipeline scheduling."]
+    zh: [训练效率, 序列打包、GPU 负载均衡与流水线调度。]
+  - en: [Neural architectures, Efficient Transformer training with Direct Feedback Alignment.]
+    zh: [神经网络架构, 探索用直接反馈对齐（DFA）提升 Transformer 训练效率。]
+  - en: [LLM evaluation, Evaluation and alignment of long-context models using LLM-as-a-Judge.]
+    zh: [大模型评估, 以大模型为评审，研究长上下文模型的评估与对齐。]
+  - en: [Medical AI, Data alignment and fine-tuning for medical language models.]
+    zh: [医疗人工智能, 医疗大模型的数据对齐与微调。]
+projects:
+  - en:
+      title: Direct Feedback Alignment in Vision Transformers
+      status: Submitted to NeurIPS 2026
+      role: Visiting Student, WICA Lab, Westlake University · Prof. Haibin Ling (IEEE Fellow)
+      dates: Sep 2025 – Present
+      summary: I replaced backpropagation in Vision Transformer MLP layers with Direct Feedback Alignment (DFA). This reduced memory use and improved training speed while maintaining image classification accuracy.
+    zh:
+      title: 直接反馈对齐在视觉 Transformer 中的应用
+      status: 已投稿至 NeurIPS 2026
+      role: 西湖大学 WICA 实验室访问学生 · 导师为凌海滨教授（IEEE Fellow）
+      dates: 2025 年 9 月至今
+      summary: 在视觉 Transformer 的多层感知机中，我用直接反馈对齐（DFA）替代反向传播，在保持图像分类准确率的同时降低了显存占用，并加快了训练速度。
+  - en:
+      title: LLM-as-a-Judge for Long-Context Language Models
+      status: Review submitted to TPAMI 2026
+      role: Individual Project, USTB · Dr. Bowen Xing
+      dates: Nov 2025 – Present
+      summary: I developed a framework for evaluating how models use long contexts and explain their decisions. It examines whether judgments stay consistent as the model switches between scoring, refereeing, auditing, and coaching.
+    zh:
+      title: 长上下文语言模型中的大模型评审机制
+      status: 综述已投稿至 TPAMI 2026
+      role: 北京科技大学个人项目 · 导师为邢博文博士
+      dates: 2025 年 11 月至今
+      summary: 我提出了一套长文本评估框架，分析模型如何利用上下文并解释判断依据，考察模型在评分员、裁判、审核员和教练四种角色之间切换时，判断是否保持一致。
+  - en:
+      title: Data Alignment and Fine-Tuning for Medical LLMs
+      role: Core Member, USTB · Dr. Bowen Xing
+      dates: Mar – Jun 2025
+      summary: I used LLMs to extract medical indicators from unstructured records and standardized their values for analysis.
+    zh:
+      title: 医疗大模型数据对齐与微调
+      role: 北京科技大学项目核心成员 · 导师为邢博文博士
+      dates: 2025 年 3 月至 6 月
+      summary: 我使用大语言模型从非结构化医疗记录中提取关键医学指标，统一数值格式，便于后续分析。
+competitions:
+  - date: 2025–2026
+    en: [National College Students’ Career Planning Competition, Gold Award · Beijing Municipal Level]
+    zh: [全国大学生职业规划大赛, 北京市金奖]
+  - date: 2025
+    en: [Mathematical Contest in Modeling (MCM/ICM), Honorable Mention · International]
+    zh: [美国大学生数学建模大赛（MCM/ICM）, 国际 H 奖]
+  - date: 2025
+    en: [China Undergraduate Mathematical Contest in Modeling (CUMCM), Second Prize · Beijing Division]
+    zh: [全国大学生数学建模竞赛, 北京市二等奖]
+  - date: 2025
+    en: [National Undergraduate Statistical Modeling Contest, Third Prize · Beijing Division]
+    zh: [全国大学生统计建模大赛, 北京市三等奖]
+  - date: 2024–2025
+    en: [18th Software System Security Contest, Third Prize · North China Division]
+    zh: [第十八届软件系统安全大赛, 华北赛区三等奖]

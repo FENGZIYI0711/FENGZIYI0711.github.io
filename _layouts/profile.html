@@ -1,52 +1,77 @@
 ---
 ---
 <!doctype html>
-<html lang="en">
+{% assign zh = false %}
+{% assign home = site.baseurl %}
+{% assign name = site.title %}
+{% if page.lang == 'zh-CN' %}
+  {% assign zh = true %}
+  {% assign home = home | append: '/zh' %}
+  {% assign name = site.data.cv.basics.zh.name %}
+{% endif %}
+<html lang="{{ page.lang | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
+  <link rel="alternate" hreflang="{% if zh %}en{% else %}zh-CN{% endif %}" href="{{ site.url }}{{ site.baseurl }}{{ page.alternate }}">
   <link rel="icon" href="{{ site.baseurl }}/images/favicon.svg">
-  <link rel="alternate" type="application/atom+xml" href="{{ site.baseurl }}/feed.xml" title="{{ site.title }} Feed">
+  <link rel="alternate" type="application/atom+xml" href="{{ site.baseurl }}/feed.xml" title="{{ name }} Feed">
   <script>
+    {% unless zh %}
+    try {
+      if (localStorage.getItem('profile-language') === 'zh-CN') {
+        location.replace('{{ site.baseurl }}{{ page.alternate }}' + location.search + location.hash);
+      }
+    } catch {}
+    {% endunless %}
     const preference = window.matchMedia('(prefers-color-scheme: dark)');
     let savedTheme;
     try { savedTheme = localStorage.getItem('theme'); } catch {}
     document.documentElement.dataset.theme = ['dark', 'light'].includes(savedTheme)
       ? savedTheme : (preference.matches ? 'dark' : 'light');
   </script>
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/profile.css">
-  <script defer src="{{ site.baseurl }}/assets/js/profile.js"></script>
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/profile.css?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ site.baseurl }}/assets/js/profile.js?v={{ site.time | date: '%s' }}"></script>
+  {% if page.url == '/' or page.url == '/zh/' %}
+  <script defer src="{{ site.baseurl }}/assets/js/particles-bg.js"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/counter.js"></script>
+  {% endif %}
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{% if zh %}跳到正文{% else %}Skip to content{% endif %}</a>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="{{ site.baseurl }}/">
+      <a class="brand" href="{{ home }}/">
         <svg aria-hidden="true" width="31" height="32" viewBox="0 0 32 32" fill="currentColor">
           <path d="M1 9 16 1l15 8-15 8z"/><path opacity=".75" d="m1 16 4.5-2.4L16 19.2l10.5-5.6L31 16l-15 8z"/>
           <path opacity=".5" d="m1 23 4.5-2.4L16 26.2l10.5-5.6L31 23l-15 8z"/>
-        </svg>{{ site.title }}
+        </svg>{{ name }}
       </a>
-      <nav aria-label="Main" id="navigation">
+      <nav aria-label="{% if zh %}主导航{% else %}Main{% endif %}" id="navigation">
         {% for link in site.data.navigation.main %}
-        <a href="{{ site.baseurl }}{{ link.url }}"{% if page.url == link.url or page.url == '/cv-json/' and link.url == '/cv/' %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {% assign target = home | append: link.url %}
+        <a href="{{ target }}"{% if page.url == target or page.url == '/cv-json/' and link.url == '/cv/' %} aria-current="page"{% endif %}>{% if zh %}{{ link.zh }}{% else %}{{ link.title }}{% endif %}</a>
         {% endfor %}
       </nav>
-      <button type="button" id="theme" aria-label="Switch color theme">
+      <a id="language" href="{{ site.baseurl }}{{ page.alternate }}" lang="{% if zh %}en{% else %}zh-CN{% endif %}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+        {% if zh %}English{% else %}中文{% endif %}
+      </a>
+      <button type="button" id="theme" aria-label="{% if zh %}切换明暗主题{% else %}Switch color theme{% endif %}">
         <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11 9.2 9.2 0 1 0 11 11Z"/></svg>
         <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
       </button>
-      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu">
+      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="{% if zh %}导航菜单{% else %}Navigation menu{% endif %}">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
       </button>
     </div>
   </header>
   <main id="main">{{ content }}</main>
   <footer class="wrap site-footer">
-    <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>
+    <span>© {{ site.time | date: '%Y' }} {{ name }}</span>
     <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-    <a href="#top">Back to top ↑</a>
+    <a href="#top">{% if zh %}回到顶部{% else %}Back to top{% endif %} ↑</a>
   </footer>
   {% include analytics.html %}
 </body>
