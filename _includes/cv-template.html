@@ -397,6 +397,21 @@
   </div>
   {% endif %}
 
+  {% if cv.submissions.size > 0 %}
+  <div class="cv-section">
+    <h2><i class="fas fa-file-alt"></i> Selected Submissions</h2>
+    <ul class="cv-list">
+      {% for paper in cv.submissions %}
+      <li class="cv-item">
+        <div class="cv-item-title">{{ paper.title | escape }}</div>
+        <div class="cv-item-subtitle">Submitted to the {{ paper.venue | escape }}</div>
+        <div class="cv-item-summary">{{ paper.summary | escape }} {{ paper.results | escape }}</div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
   {% if cv.awards.size > 0 %}
   <div class="cv-section">
     <h2><i class="fas fa-award"></i> Honors &amp; Awards</h2>

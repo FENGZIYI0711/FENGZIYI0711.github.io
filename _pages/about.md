@@ -18,7 +18,7 @@ redirect_from:
 <!-- Stats Counter Bar -->
 <div class="stats-bar reveal-on-scroll">
   <div class="stat-item">
-    <span class="stat-number"><span class="counter" data-counter-target="3">0</span>+</span>
+    <span class="stat-number"><span class="counter" data-counter-target="4">0</span>+</span>
     <span class="stat-label">Research Projects</span>
   </div>
   <div class="stat-item">
@@ -26,7 +26,7 @@ redirect_from:
     <span class="stat-label">Competition Awards</span>
   </div>
   <div class="stat-item">
-    <span class="stat-number"><span class="counter" data-counter-target="2">0</span></span>
+    <span class="stat-number"><span class="counter" data-counter-target="3">0</span></span>
     <span class="stat-label">Papers Submitted</span>
   </div>
   <div class="stat-item">
@@ -75,6 +75,22 @@ My research focuses on **large language models (LLMs)** and **neural network arc
 {: .reveal-on-scroll}
 
 <div class="timeline reveal-on-scroll">
+  {% for paper in site.data.cv.submissions %}
+  <div class="timeline-item">
+    <div class="timeline-marker"></div>
+    <div class="timeline-content">
+      <h3 class="timeline-title">{{ paper.title | escape }}</h3>
+      <div class="timeline-meta">
+        <span class="timeline-role">Submitted to the {{ paper.venue | escape }}</span>
+      </div>
+      <ul>
+        <li>{{ paper.summary | escape }}</li>
+        <li>{{ paper.results | escape }}</li>
+      </ul>
+    </div>
+  </div>
+  {% endfor %}
+
   <div class="timeline-item">
     <div class="timeline-marker"></div>
     <div class="timeline-content">

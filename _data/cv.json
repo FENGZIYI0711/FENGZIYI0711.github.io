@@ -130,6 +130,14 @@
     }
   ],
   "references": [],
+  "submissions": [
+    {
+      "title": "SPADA: Shape-Aware Packing and Data Assignment for Hybrid-Attention Multimodal LLM Training",
+      "venue": "ACM International Conference on Supercomputing (ICS 2027)",
+      "summary": "Multimodal inputs with the same token count can take different amounts of time to process. SPADA predicts runtime from text lengths, image patch counts, and how linear attention splits sequences into chunks. It then packs and assigns samples to balance the workload across GPUs.",
+      "results": "On 16–64 NVIDIA H20 GPUs, SPADA improved end-to-end training throughput by 7–39% over length-based Worst-Fit Decreasing (WFD) packing. CPU planning took less than 0.9% of each training step."
+    }
+  ],
   "publications": [],
   "presentations": [],
   "teaching": [],
