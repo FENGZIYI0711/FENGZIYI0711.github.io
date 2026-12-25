@@ -5,7 +5,7 @@
     "email": "fengziyi0711@outlook.com",
     "phone": "",
     "website": "https://fengziyi0711.github.io",
-    "summary": "Undergraduate student in Information Security (Elite Program) at USTB. Research interests include large language models, neural network architectures, and AI security.",
+    "summary": "I study Information Security in the Elite Program at USTB. In 2027, I will join the Gaoling School of Artificial Intelligence at Renmin University of China as a direct-entry Ph.D. student. My research interests include large language models, neural network architectures, and AI security.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -29,13 +29,45 @@
   "work": [],
   "education": [
     {
+      "institution": "Renmin University of China (RUC)",
+      "area": "Gaoling School of Artificial Intelligence",
+      "studyType": "Direct-Entry Ph.D. Program",
+      "startDate": "2027",
+      "incoming": true
+    },
+    {
       "institution": "University of Science and Technology Beijing (USTB)",
       "area": "B.S. in Information Security (Elite Program)",
-      "studyType": "",
       "startDate": "2023",
       "endDate": "2027",
       "gpa": null,
       "courses": []
+    }
+  ],
+  "awards": [
+    {
+      "title": "National Scholarship for Undergraduate Students",
+      "date": "2025–2026"
+    },
+    {
+      "title": "Taihu Talent Dingfei Technology Scholarship (Specialized Scholarship)",
+      "date": "2025"
+    },
+    {
+      "title": "USTB \"Outstanding Merit Student\"",
+      "date": "2024 & 2025"
+    },
+    {
+      "title": "Taishan Steel Scholarship (Specialized Scholarship)",
+      "date": "2024"
+    },
+    {
+      "title": "University Freshman Scholarship (Second Prize)",
+      "date": "2024"
+    },
+    {
+      "title": "USTB Advanced Individual in Social Practice",
+      "date": "2024"
     }
   ],
   "skills": [

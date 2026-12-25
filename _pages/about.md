@@ -30,8 +30,8 @@ redirect_from:
     <span class="stat-label">Papers Submitted</span>
   </div>
   <div class="stat-item">
-    <span class="stat-number"><span class="counter" data-counter-target="5">0</span></span>
-    <span class="stat-label">Scholarships</span>
+    <span class="stat-number"><span class="counter" data-counter-target="{{ site.data.cv.awards.size }}">0</span></span>
+    <span class="stat-label">Honors &amp; Awards</span>
   </div>
 </div>
 
@@ -39,12 +39,18 @@ redirect_from:
 
 I am **Ziyi Feng**, an undergraduate student in the **Information Security Elite Program** at the [University of Science and Technology Beijing (USTB)](https://www.ustb.edu.cn) (Project 211).
 
+In **2027**, I will join the [Gaoling School of Artificial Intelligence](https://ai.ruc.edu.cn/GSAI_HOME/index.htm) at **Renmin University of China (RUC)** as a direct-entry Ph.D. student.
+
 </div>
 
 ## 🎓 Education
 {: .reveal-on-scroll}
 
 <div class="reveal-on-scroll" markdown="1">
+
+**Renmin University of China (RUC)** — Beijing, China<br>
+*Gaoling School of Artificial Intelligence, Direct-Entry Ph.D. Program*<br>
+Starting in 2027
 
 **University of Science and Technology Beijing (USTB)** — Beijing, China  
 *[National College For Excellent Engineers USTB](https://gcsxy.ustb.edu.cn/), B.S. in Information Security (Elite Program)*  
@@ -138,11 +144,8 @@ My research focuses on **large language models (LLMs)** and **neural network arc
 
 <div class="reveal-on-scroll" markdown="1">
 
-- Taishan Steel Scholarship (Specialized Scholarship), 2024
-- Taihu Talent Dingfei Technology Scholarship (Specialized Scholarship), 2025
-- University Freshman Scholarship (Second Prize), 2024
-- USTB "Outstanding Merit Student", 2024 & 2025
-- USTB Advanced Individual in Social Practice, 2024
+{% for award in site.data.cv.awards %}- {{ award.title }}, {{ award.date }}
+{% endfor %}
 
 </div>
 
