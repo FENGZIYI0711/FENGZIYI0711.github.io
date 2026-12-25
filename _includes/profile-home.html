@@ -5,6 +5,7 @@
 {% endfor %}
 {% assign lang = "en" %}
 {% if page.lang == "zh-CN" %}{% assign lang = "zh" %}{% endif %}
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
 <div class="wrap home" id="about">
   <aside class="sidebar">
     <img src="{{ site.baseurl }}/images/profile-720.webp" width="720" height="1009" alt="{% if lang == 'zh' %}冯子贻{% else %}Ziyi Feng{% endif %}" fetchpriority="high">
@@ -24,14 +25,24 @@
   </aside>
   <div class="content">
     <section class="hero">
-      <canvas id="particles-canvas" aria-hidden="true"></canvas>
-      {% if lang == 'zh' %}
-      <h1><span>你好，我是冯子贻</span> 👋</h1>
-      <p>我主要研究 <strong>AI 系统</strong>，聚焦多模态大模型的分布式训练与优化。</p>
-      {% else %}
-      <h1><span>Hello, I'm Ziyi Feng</span> 👋</h1>
-      <p>I study <strong>AI systems</strong>, with a focus on distributed training and optimization for <strong>multimodal large language models</strong>.</p>
-      {% endif %}
+      <div class="hero-copy">
+        {% if lang == 'zh' %}
+        <h1><span>你好，我是冯子贻</span> 👋</h1>
+        <p>我主要研究 <strong>AI 系统</strong>，聚焦<span class="model-name">多模态大模型</span>的分布式训练与优化。</p>
+        {% else %}
+        <h1><span>Hello, I'm Ziyi Feng</span> 👋</h1>
+        <p>I study <strong>AI systems</strong>, with a focus on distributed training and optimization for <strong>multimodal large language models</strong>.</p>
+        {% endif %}
+      </div>
+      {% include gpu-cluster.html %}
+      <button id="motion" type="button" hidden
+        data-play="{% if lang == 'zh' %}播放动画{% else %}Play animations{% endif %}"
+        data-pause="{% if lang == 'zh' %}暂停动画{% else %}Pause animations{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M8 5v14M16 5v14" stroke-width="3"/>
+          <path class="play" d="m7 5 11 7-11 7Z" fill="currentColor"/>
+        </svg>
+      </button>
     </section>
     {% assign project_count = cv.submissions.size | plus: site.data.research.projects.size %}
     {% assign paper_count = cv.submissions.size %}

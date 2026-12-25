@@ -1,126 +1,134 @@
-/**
- * Lightweight particle network background for hero/about section
- * Usage: <canvas id="particles-canvas"></canvas>
- */
-(function() {
-  'use strict';
+(() => {
+  const canvas = document.getElementById('particles-canvas');
+  const button = document.getElementById('motion');
+  if (!canvas || !button) return;
 
-  var canvas = document.getElementById('particles-canvas');
-  if (!canvas) return;
-
-  var ctx = canvas.getContext('2d');
-  var particles = [];
-  var animationId = null;
-  var isActive = true;
-
-  // Respect reduced motion
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
-
-  var config = {
-    particleCount: 40,
-    connectionDistance: 120,
-    maxConnections: 3,
-    speed: 0.3,
-    color: getComputedStyle(canvas).getPropertyValue('--global-link-color').trim() || '#52adc8',
-    opacity: 0.15
-  };
+  const hero = button.closest('.hero');
+  const ctx = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const pointer = { x: Infinity, y: Infinity };
+  const tau = 2 * Math.PI;
+  let nodes = [], links = [];
+  let width, height, frame, last = 0, time = 0;
+  let paused = reduced.matches;
+  try { paused ||= localStorage.getItem('profile-motion') === 'paused'; } catch {}
 
   function resize() {
-    var rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : canvas.getBoundingClientRect();
-    var dpr = window.devicePixelRatio || 1;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    ctx.scale(dpr, dpr);
-  }
+    if (!ctx) return;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(devicePixelRatio, 1.5);
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  function createParticles() {
-    particles = [];
-    var rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : canvas.getBoundingClientRect();
-    var w = rect.width;
-    var h = rect.height;
-    for (var i = 0; i < config.particleCount; i++) {
-      particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * config.speed * 2,
-        vy: (Math.random() - 0.5) * config.speed * 2,
-        radius: Math.random() * 2 + 1
-      });
+    // A jittered grid keeps the mesh evenly distributed across both margins.
+    let seed = 71;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const step = Math.max(width < 600 ? 75 : 96, Math.sqrt(width * height / 200));
+    nodes = [];
+    links = [];
+    for (let y = 0; y < height + step; y += step) {
+      for (let x = 0; x < width + step; x += step) {
+        const node = {
+          left: x + (random() - .5) * step, top: y + (random() - .5) * step,
+          phase: random() * tau, radius: 1.1 + random() * 1.7,
+          pull: 0, offsetX: 0, offsetY: 0
+        };
+        for (const other of nodes) {
+          const distance = Math.hypot(other.left - node.left, other.top - node.top);
+          if (distance < step * 1.55) links.push({ a: other, b: node, distance: distance / step });
+        }
+        nodes.push(node);
+      }
     }
+    draw();
   }
 
   function draw() {
-    if (!isActive) return;
-    var rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : canvas.getBoundingClientRect();
-    var w = rect.width;
-    var h = rect.height;
-
-    ctx.clearRect(0, 0, w, h);
-
-    // Update and draw particles
-    for (var i = 0; i < particles.length; i++) {
-      var p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-
-      // Bounce off edges
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-
-      // Draw particle
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = config.color;
-      ctx.globalAlpha = config.opacity * 2;
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    }
-
-    // Draw connections
-    ctx.strokeStyle = config.color;
-    ctx.lineWidth = 0.5;
-    for (var i = 0; i < particles.length; i++) {
-      var connections = 0;
-      for (var j = i + 1; j < particles.length; j++) {
-        var dx = particles[i].x - particles[j].x;
-        var dy = particles[i].y - particles[j].y;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < config.connectionDistance && connections < config.maxConnections) {
-          ctx.globalAlpha = config.opacity * (1 - dist / config.connectionDistance);
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.stroke();
-          connections++;
-        }
+    if (!ctx) return;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = dark ? '#70baff' : '#438fd2';
+    ctx.lineWidth = .9;
+    for (const node of nodes) {
+      const x = node.left + 14 * Math.cos(time * .34 + node.phase);
+      const y = node.top + 16 * Math.sin(time * .42 + node.phase);
+      const dx = pointer.x - x, dy = pointer.y - y;
+      const proximity = Math.max(0, 1 - Math.hypot(dx, dy) / 190);
+      if (!paused) {
+        node.pull += (proximity - node.pull) * .12;
+        node.offsetX += ((proximity ? dx * proximity * .34 : 0) - node.offsetX) * .12;
+        node.offsetY += ((proximity ? dy * proximity * .34 : 0) - node.offsetY) * .12;
       }
+      node.x = x + node.offsetX;
+      node.y = y + node.offsetY;
     }
-    ctx.globalAlpha = 1;
-
-    animationId = requestAnimationFrame(draw);
+    for (const { a, b, distance } of links) {
+      ctx.globalAlpha = .35 - .15 * distance + .24 * (a.pull + b.pull);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    ctx.fillStyle = dark ? '#7ddaff' : '#2789de';
+    for (const node of nodes) {
+      const r = node.radius + node.pull + .35 * Math.sin(node.phase + time);
+      ctx.globalAlpha = .1 + node.pull * .12;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r * 2.6, 0, tau);
+      ctx.fill();
+      ctx.globalAlpha = .55 + node.pull * .4;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r, 0, tau);
+      ctx.fill();
+    }
   }
 
-  // Visibility API to pause when tab hidden
-  document.addEventListener('visibilitychange', function() {
-    if (document.hidden) {
-      isActive = false;
-      if (animationId) cancelAnimationFrame(animationId);
-    } else {
-      isActive = true;
+  function tick(now) {
+    if (now - last >= 1000 / (width < 600 ? 18 : 30) - 1) {
+      time += Math.min(now - last, 80) / 1000;
+      last = now;
       draw();
     }
-  });
+    frame = requestAnimationFrame(tick);
+  }
 
+  function updateMotion() {
+    cancelAnimationFrame(frame);
+    const running = !paused && !document.hidden;
+    hero.classList.toggle('running', running);
+    const label = paused ? button.dataset.play : button.dataset.pause;
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    if (running && ctx) frame = requestAnimationFrame(tick);
+  }
+
+  if (!paused) hero.classList.add('intro');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    hero.classList.remove('intro');
+    paused = !paused;
+    try { localStorage.setItem('profile-motion', paused ? 'paused' : 'playing'); } catch {}
+    updateMotion();
+  });
+  reduced.addEventListener('change', event => {
+    paused = event.matches;
+    try { paused ||= localStorage.getItem('profile-motion') === 'paused'; } catch {}
+    updateMotion();
+  });
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || paused) return;
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => {
+    pointer.x = pointer.y = Infinity;
+  });
+  new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', updateMotion);
   resize();
-  createParticles();
-  draw();
-
-  window.addEventListener('resize', function() {
-    resize();
-    createParticles();
-  });
+  updateMotion();
 })();

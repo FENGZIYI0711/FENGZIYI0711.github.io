@@ -1,0 +1,88 @@
+<svg viewBox="0 0 400 236" class="cluster" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="board" x2=".8" y2="1">
+      <stop stop-color="#ebfbff"/><stop offset=".48" stop-color="#97d8ff"/><stop offset="1" stop-color="#5087df"/>
+    </linearGradient>
+    <linearGradient id="die" x2="1" y2=".8">
+      <stop stop-color="#234da0"/><stop offset=".52" stop-color="#137ece"/><stop offset="1" stop-color="#23c4ed"/>
+    </linearGradient>
+    <linearGradient id="traces">
+      <stop stop-color="#00b3df"/><stop offset=".45" stop-color="#398eea"/><stop offset="1" stop-color="#8a72fc"/>
+    </linearGradient>
+    <pattern id="bus-pins" width="4" height="6" patternUnits="userSpaceOnUse">
+      <path d="M1 0v6" stroke="#b6edff" stroke-width="1.8"/>
+    </pattern>
+    <pattern id="cores" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="4.5" height="4.5" rx=".8" fill="#b5f9ff"/>
+    </pattern>
+    <pattern id="lattice" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0l48 24m0-24L0 24" fill="none" stroke="currentColor" stroke-width=".55"/>
+      <circle cx="24" cy="12" r="1.1" fill="currentColor"/>
+    </pattern>
+    <radialGradient id="footprint">
+      <stop stop-color="#1866c3" stop-opacity=".46"/><stop offset="1" stop-color="#1866c3" stop-opacity="0"/>
+    </radialGradient>
+    <g id="accelerator" stroke-linejoin="round">
+      <ellipse cy="19" rx="102" ry="54" fill="url(#footprint)"/>
+      <path d="M-79 2 0-38 79 2v12L0 54l-79-40Z" fill="#3763a7"/>
+      <path d="M0 42 79 2v12L0 54Z" fill="#173978"/>
+      <path d="m-79 7 79 40 79-40" fill="none" stroke="#43dbff" stroke-width="3"/>
+      <path d="M-79 1 0-39 79 1 0 41Z" fill="#234c98" stroke="#87caff"/>
+      <path d="M-75-12 0-50 75-12V0L0 38-75 0Z" fill="#4583cf"/>
+      <path d="M0 26 75-12V0L0 38Z" fill="#153d8d"/>
+      <g fill="url(#bus-pins)">
+        <path transform="matrix(1 .5 0 1 -70 -6)" d="M0 0h63v6H0Z"/>
+        <path transform="matrix(1 -.5 0 1 7 25)" d="M0 0h63v6H0Z"/>
+      </g>
+      <path d="M-75-12 0-50 75-12 0 26Z" fill="url(#board)" stroke="#d5f6ff" stroke-width="1.6"/>
+      <g transform="matrix(1 .5 -1 .5 0 -50)">
+        <rect x="5" y="5" width="66" height="66" rx="3" fill="#173f91" stroke="#6bd2fc"/>
+        <rect x="8" y="8" width="60" height="60" rx="1.5" fill="#2858ab" stroke="#579adf"/>
+        <g fill="#82d9fa" stroke="#162f69" stroke-width=".75">
+          <rect x="9" y="16" width="7" height="13"/><rect x="9" y="32" width="7" height="13"/><rect x="9" y="48" width="7" height="13"/>
+          <rect x="60" y="16" width="7" height="13"/><rect x="60" y="32" width="7" height="13"/><rect x="60" y="48" width="7" height="13"/>
+        </g>
+        <path d="M19 12h38M19 64h38" stroke="#8edefe" stroke-dasharray="2 2" stroke-width="4"/>
+      </g>
+      <path d="M-43-20 0-42 43-20v8L0 10l-43-22Z" fill="#0e397d"/>
+      <path d="M-43-20 0-42 43-20 0 2Z" fill="url(#die)" stroke="#b1f5ff" stroke-width="1.6"/>
+    </g>
+    <g id="worker">
+      <use href="#accelerator"/>
+      <rect transform="matrix(1 .5 -1 .5 0 -35)" width="30" height="30" fill="url(#cores)"/>
+    </g>
+    <path id="uplink" d="M-20 110 91 55h16l93 46 93-46h16l111 55" pathLength="100"/>
+    <path id="downlink" d="M-20 126 91 181h16l93-46 93 46h16l111-55" pathLength="100"/>
+    <path id="ring" d="M200 7 392 103q30 15 0 30l-192 96L8 133q-30-15 0-30Z" pathLength="100"/>
+    <path id="fabric" d="M-20 188 121 118 200 78 279 118 420 188 M-20 48 121 118 200 158 279 118 420 48"/>
+  </defs>
+  <g class="cluster-grid">
+    <rect width="400" height="236" fill="url(#lattice)"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.1">
+      <use href="#fabric"/><use href="#fabric" y="5"/><use href="#fabric" y="-5"/>
+      <path d="M120 0 200 40 280 0M120 236l80-40 80 40M0 23l190 95L0 213M400 23l-190 95 190 95"/>
+    </g>
+  </g>
+  <g fill="none" stroke="url(#traces)" stroke-width="1.5">
+    <use href="#ring" opacity=".6"/>
+    {% for offset in (-1..1) %}
+    <use href="#uplink" y="{{ offset | times: 6 }}"/>
+    <use href="#downlink" y="{{ offset | times: 6 }}"/>
+    {% endfor %}
+  </g>
+  <g class="packets" fill="none" stroke-linecap="round">
+    <use href="#ring" class="perimeter"/>
+    <use href="#uplink"/><use href="#uplink" y="-6" class="return"/>
+    <use href="#downlink" class="return"/><use href="#downlink" y="6"/>
+  </g>
+  <g transform="translate(99 56) scale(.55)"><use href="#worker"/></g>
+  <g transform="translate(301 56) scale(.55)"><use href="#worker"/></g>
+  <g transform="translate(99 180) scale(.55)"><use href="#worker"/></g>
+  <g transform="translate(301 180) scale(.55)"><use href="#worker"/></g>
+  <g class="processor">
+    <g transform="translate(200 118)">
+      <use href="#accelerator"/>
+      <text transform="matrix(1 .5 -.86 .55 -5 -17)" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="white">GPU</text>
+    </g>
+  </g>
+</svg>
