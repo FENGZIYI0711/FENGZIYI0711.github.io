@@ -23,7 +23,17 @@
   <!-- Summary -->
   <div class="cv-section">
     {% if chinese %}<h2>个人简介</h2>{% else %}<h2>Summary</h2>{% endif %}
-    <p class="cv-item-summary">{% if chinese %}{{ cv.basics.zh.summary }}{% else %}{{ cv.basics.summary }}{% endif %}</p>
+    {% assign summary = cv.basics.summary %}
+    {% if chinese %}{% assign summary = cv.basics.zh.summary %}{% endif %}
+    {% for education in cv.education %}
+      {% if education.schoolUrl %}
+        {% assign area = education.area %}
+        {% if chinese %}{% assign area = education.zh.area %}{% endif %}
+        {% capture link %}<a href="{{ education.schoolUrl }}">{{ area }}</a>{% endcapture %}
+        {% assign summary = summary | replace: area, link %}
+      {% endif %}
+    {% endfor %}
+    <p class="cv-item-summary">{{ summary }}</p>
   </div>
   {% endif %}
 
@@ -38,7 +48,11 @@
           <div class="cv-item-title">{% if chinese %}{{ education.zh.institution }}{% else %}{{ education.institution }}{% endif %}</div>
           <div class="cv-item-date">{% if chinese %}{{ education.startDate }}{% if education.incoming %} 年入学{% else %} – {{ education.endDate }} 年{% endif %}{% else %}{% if education.incoming %}Starting in {% endif %}{{ education.startDate }}{% if education.endDate %} – {{ education.endDate }}{% endif %}{% endif %}</div>
         </div>
-        <div class="cv-item-subtitle">{% if chinese %}{{ education.zh.area }}{% else %}{{ education.area }}{% if education.studyType %} ({{ education.studyType }}){% endif %}{% endif %}</div>
+        {% assign degree = education %}
+        {% if chinese %}{% assign degree = education.zh %}{% endif %}
+        <div class="cv-item-subtitle">
+          {% if education.schoolUrl %}<a href="{{ education.schoolUrl }}">{{ degree.area }}</a>{% else %}{{ degree.area }}{% endif %}{% if degree.studyType %}{% if chinese %} · {{ degree.studyType }}{% else %} ({{ degree.studyType }}){% endif %}{% endif %}
+        </div>
         {% if education.gpa %}
         <div class="cv-item-summary">GPA: {{ education.gpa }}</div>
         {% endif %}

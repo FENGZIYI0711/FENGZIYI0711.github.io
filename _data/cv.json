@@ -37,12 +37,14 @@
     {
       "institution": "Renmin University of China (RUC)",
       "area": "Gaoling School of Artificial Intelligence",
+      "schoolUrl": "https://ai.ruc.edu.cn/",
       "studyType": "Direct-Entry Ph.D. Program",
       "startDate": "2027",
       "incoming": true,
       "zh": {
         "institution": "中国人民大学",
-        "area": "高瓴人工智能学院 · 直博"
+        "area": "高瓴人工智能学院",
+        "studyType": "直博"
       }
     },
     {

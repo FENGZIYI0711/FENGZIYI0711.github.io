@@ -1,4 +1,7 @@
 {% assign cv = site.data.cv %}
+{% for school in cv.education %}
+  {% if school.area == "Gaoling School of Artificial Intelligence" %}{% assign gaoling = school %}{% endif %}
+{% endfor %}
 {% assign lang = "en" %}
 {% if page.lang == "zh-CN" %}{% assign lang = "zh" %}{% endif %}
 <div class="wrap home" id="about">
@@ -38,10 +41,10 @@
     <div class="bio">
       {% if lang == 'zh' %}
       <p>我目前就读于<a href="https://www.ustb.edu.cn/">北京科技大学</a>高等工程师学院信息安全专业（卓越计划）。</p>
-      <p><strong>2027 年</strong>，我将进入<a href="https://ai.ruc.edu.cn/">中国人民大学高瓴人工智能学院</a>直接攻读博士学位。</p>
+      <p><strong>2027 年</strong>，我将进入<a href="{{ gaoling.schoolUrl }}">中国人民大学高瓴人工智能学院</a>直接攻读博士学位。</p>
       {% else %}
       <p>I’m an undergraduate in the Information Security Elite Program at the <a href="https://www.ustb.edu.cn/">University of Science and Technology Beijing (USTB)</a>.</p>
-      <p>In <strong>2027</strong>, I’ll join the <a href="https://ai.ruc.edu.cn/GSAI_HOME/index.htm">Gaoling School of Artificial Intelligence</a> at Renmin University of China as a direct-entry Ph.D. student.</p>
+      <p>In <strong>2027</strong>, I’ll join the <a href="{{ gaoling.schoolUrl }}">Gaoling School of Artificial Intelligence</a> at Renmin University of China as a direct-entry Ph.D. student.</p>
       {% endif %}
     </div>
 
@@ -50,11 +53,18 @@
       <div class="records">
         {% for school in cv.education %}
         <div>
+          {% assign degree = school %}
+          {% if lang == 'zh' %}{% assign degree = school.zh %}{% endif %}
+          <div>
+            <h3>{{ degree.institution }}</h3>
+            <p>
+              {% unless school.incoming or lang == 'zh' %}<a href="https://gcsxy.ustb.edu.cn/">National College for Excellent Engineers</a> · {% endunless %}
+              {% if school.schoolUrl %}<a href="{{ school.schoolUrl }}">{{ degree.area }}</a>{% else %}{{ degree.area }}{% endif %}{% if degree.studyType %} · {{ degree.studyType }}{% endif %}
+            </p>
+          </div>
           {% if lang == 'zh' %}
-          <div><h3>{{ school.zh.institution }}</h3><p>{{ school.zh.area }}</p></div>
           <span>{% if school.incoming %}{{ school.startDate }} 年入学{% else %}{{ school.startDate }} 年 9 月至今{% endif %}</span>
           {% else %}
-          <div><h3>{{ school.institution }}</h3><p>{% unless school.incoming %}<a href="https://gcsxy.ustb.edu.cn/">National College for Excellent Engineers</a> · {% endunless %}{{ school.area }}{% if school.studyType %} · {{ school.studyType }}{% endif %}</p></div>
           <span>{% if school.incoming %}Starting in {{ school.startDate }}{% else %}Sep {{ school.startDate }} – Present{% endif %}</span>
           {% endif %}
         </div>
