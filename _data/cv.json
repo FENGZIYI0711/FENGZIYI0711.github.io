@@ -32,7 +32,21 @@
       "summary": "我主要研究 AI 系统，聚焦多模态大模型的分布式训练与优化。目前就读于北京科技大学高等工程师学院信息安全专业（卓越计划），将于 2027 年进入中国人民大学高瓴人工智能学院直接攻读博士学位。"
     }
   },
-  "work": [],
+  "work": [
+    {
+      "company": "Qingcheng.ai",
+      "website": "https://www.qc-ai.cn/",
+      "position": "Intern, Frontier Exploration Team",
+      "dates": "June 2026 – Present",
+      "summary": "I port and optimize deep learning operators for AI hardware platforms developed in China.",
+      "zh": {
+        "company": "北京清程极智科技有限公司",
+        "position": "前沿探索部门实习生",
+        "dates": "2026 年 6 月至今",
+        "summary": "我将深度学习算子迁移到国产算力平台，并针对目标硬件优化算子性能。"
+      }
+    }
+  ],
   "education": [
     {
       "institution": "Renmin University of China (RUC)",

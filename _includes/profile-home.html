@@ -109,12 +109,37 @@
             {% capture lab_link %}<a href="{{ entry.labUrl | escape }}">{{ project.lab | escape }}</a>{% endcapture %}
             {% assign role = role | replace: project.lab, lab_link %}
           {% endif %}
+          {% assign advisor = site.data.research.advisors[entry.advisor] %}
+          {% if advisor %}
+            {% capture advisor_link %}<a href="{{ advisor.url | escape }}">{{ advisor[lang] | escape }}</a>{% endcapture %}
+            {% assign role = role | replace: advisor[lang], advisor_link %}
+          {% endif %}
           <p class="byline">{{ role }} · {{ project.dates }}</p>
           <p>{{ project.summary | escape }}</p>
         </article>
         {% endfor %}
       </div>
     </section>
+
+    {% if cv.work.size > 0 %}
+    <section id="internships" class="block">
+      <h2>💼 {% if lang == 'zh' %}实习经历{% else %}Internship Experience{% endif %}</h2>
+      <div class="records">
+        {% for work in cv.work %}
+        {% assign job = work %}
+        {% if lang == 'zh' %}{% assign job = work.zh %}{% endif %}
+        <div>
+          <div>
+            <h3><a href="{{ work.website | escape }}">{{ job.company | escape }}</a></h3>
+            <p class="meta">{{ job.position | escape }}</p>
+            <p>{{ job.summary | escape }}</p>
+          </div>
+          <span>{{ job.dates }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
 
     <section id="honors" class="block">
       <h2>🥇 {% if lang == 'zh' %}荣誉与奖励{% else %}Honors &amp; Awards{% endif %}</h2>

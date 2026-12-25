@@ -65,6 +65,35 @@
   </div>
   {% endif %}
 
+  {% if cv.work.size > 0 %}
+  <!-- Internships -->
+  <div class="cv-section">
+    {% if chinese %}<h2>实习经历</h2>{% else %}<h2>Internship Experience</h2>{% endif %}
+    <ul class="cv-list">
+      {% for work in cv.work %}
+      {% assign job = work %}
+      {% if chinese %}{% assign job = work.zh %}{% endif %}
+      <li class="cv-item">
+        <div class="cv-item-header">
+          <div class="cv-item-title"><a href="{{ work.website | escape }}">{{ job.company | escape }}</a> · {{ job.position | escape }}</div>
+          <div class="cv-item-date">{{ job.dates }}</div>
+        </div>
+        {% if job.summary %}
+        <div class="cv-item-summary">{{ job.summary }}</div>
+        {% endif %}
+        {% if job.highlights.size > 0 %}
+        <ul class="cv-item-highlights">
+          {% for highlight in job.highlights %}
+          <li>{{ highlight }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
   {% if cv.submissions.size > 0 %}
   <div class="cv-section">
     {% if chinese %}<h2>代表性投稿</h2>{% else %}<h2>Selected Submissions</h2>{% endif %}
@@ -90,34 +119,6 @@
           <div class="cv-item-title">{% if chinese %}{{ award.zh }}{% else %}{{ award.title | escape }}{% endif %}</div>
           <div class="cv-item-date">{% if chinese %}{{ award.date | replace: ' & ', '、' }}{% if award.date contains '–' %} 学年{% else %} 年{% endif %}{% else %}{{ award.date | escape }}{% endif %}</div>
         </div>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-  {% endif %}
-
-  {% if cv.work.size > 0 %}
-  <!-- Work Experience -->
-  <div class="cv-section">
-    {% if chinese %}<h2>工作经历</h2>{% else %}<h2>Work Experience</h2>{% endif %}
-    <ul class="cv-list">
-      {% for work in cv.work %}
-      <li class="cv-item">
-        <div class="cv-item-header">
-          <div class="cv-item-title">{{ work.position }}</div>
-          <div class="cv-item-date">{{ work.startDate }}{% if work.endDate %} – {{ work.endDate }}{% endif %}</div>
-        </div>
-        <div class="cv-item-subtitle">{{ work.company }}</div>
-        {% if work.summary %}
-        <div class="cv-item-summary">{{ work.summary }}</div>
-        {% endif %}
-        {% if work.highlights.size > 0 %}
-        <ul class="cv-item-highlights">
-          {% for highlight in work.highlights %}
-          <li>{{ highlight }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
       </li>
       {% endfor %}
     </ul>

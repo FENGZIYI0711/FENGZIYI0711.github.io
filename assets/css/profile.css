@@ -237,6 +237,8 @@ html[lang="zh-CN"] .stats a { font-size: 15px; }
   .cv-header p, .cv-contact-info, .cv-item-date, .cv-item-subtitle, .cv-item-title { font-size: 10pt; }
   .cv-section { margin-top: 11px; padding-top: 8px; break-inside: avoid; }
   .cv-section h2 { margin-bottom: 6px; font-size: 15pt; }
+  html[lang="en"] .cv-section { margin-top: 7px; padding-top: 5px; }
+  html[lang="en"] .cv-section h2 { margin-bottom: 4px; font-size: 14pt; }
   .cv-list .cv-item + .cv-item { margin-top: 4px; }
   .cv-header p { margin-top: 4px; }
   .cv-skill-category, .cv-language, .cv-interest { display: grid; }
