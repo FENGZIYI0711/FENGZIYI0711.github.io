@@ -51,7 +51,7 @@
         {% assign degree = education %}
         {% if chinese %}{% assign degree = education.zh %}{% endif %}
         <div class="cv-item-subtitle">
-          {% if education.schoolUrl %}<a href="{{ education.schoolUrl }}">{{ degree.area }}</a>{% else %}{{ degree.area }}{% endif %}{% if degree.studyType %}{% if chinese %} · {{ degree.studyType }}{% else %} ({{ degree.studyType }}){% endif %}{% endif %}
+          {% if education.schoolUrl %}<a href="{{ education.schoolUrl }}">{{ degree.area }}</a>{% else %}{{ degree.area }}{% endif %}{% if degree.studyType %} · {{ degree.studyType }}{% endif %}
         </div>
         {% if education.gpa %}
         <div class="cv-item-summary">GPA: {{ education.gpa }}</div>

@@ -10,29 +10,32 @@ topics:
   - en: [Medical AI, Data alignment and fine-tuning for medical language models.]
     zh: [医疗人工智能, 医疗大模型的数据对齐与微调。]
 projects:
-  - en:
+  - labUrl: https://wica.lab.westlake.edu.cn/
+    en:
+      lab: WICA Lab
       title: Direct Feedback Alignment in Vision Transformers
       status: Submitted to NeurIPS 2026
       role: Visiting Student, WICA Lab, Westlake University · Prof. Haibin Ling (IEEE Fellow)
-      dates: Sep 2025 – Present
+      dates: Sep 2025 – July 2026
       summary: I replaced backpropagation in Vision Transformer MLP layers with Direct Feedback Alignment (DFA). This reduced memory use and improved training speed while maintaining image classification accuracy.
     zh:
+      lab: WICA 实验室
       title: 直接反馈对齐在视觉 Transformer 中的应用
       status: 已投稿至 NeurIPS 2026
       role: 西湖大学 WICA 实验室访问学生 · 导师为凌海滨教授（IEEE Fellow）
-      dates: 2025 年 9 月至今
+      dates: 2025 年 9 月至 2026 年 7 月
       summary: 在视觉 Transformer 的多层感知机中，我用直接反馈对齐（DFA）替代反向传播，在保持图像分类准确率的同时降低了显存占用，并加快了训练速度。
   - en:
       title: LLM-as-a-Judge for Long-Context Language Models
       status: Review submitted to TPAMI 2026
       role: Individual Project, USTB · Dr. Bowen Xing
-      dates: Nov 2025 – Present
+      dates: Nov 2025 – June 2026
       summary: I developed a framework for evaluating how models use long contexts and explain their decisions. It examines whether judgments stay consistent as the model switches between scoring, refereeing, auditing, and coaching.
     zh:
       title: 长上下文语言模型中的大模型评审机制
       status: 综述已投稿至 TPAMI 2026
       role: 北京科技大学个人项目 · 导师为邢博文博士
-      dates: 2025 年 11 月至今
+      dates: 2025 年 11 月至 2026 年 6 月
       summary: 我提出了一套长文本评估框架，分析模型如何利用上下文并解释判断依据，考察模型在评分员、裁判、审核员和教练四种角色之间切换时，判断是否保持一致。
   - en:
       title: Data Alignment and Fine-Tuning for Medical LLMs

@@ -1,6 +1,7 @@
 {% assign cv = site.data.cv %}
 {% for school in cv.education %}
   {% if school.area == "Gaoling School of Artificial Intelligence" %}{% assign gaoling = school %}{% endif %}
+  {% if school.area == "National College for Excellent Engineers" %}{% assign ustb = school %}{% endif %}
 {% endfor %}
 {% assign lang = "en" %}
 {% if page.lang == "zh-CN" %}{% assign lang = "zh" %}{% endif %}
@@ -40,10 +41,10 @@
     </div>
     <div class="bio">
       {% if lang == 'zh' %}
-      <p>我目前就读于<a href="https://www.ustb.edu.cn/">北京科技大学</a>高等工程师学院信息安全专业（卓越计划）。</p>
+      <p>我目前就读于<a href="https://www.ustb.edu.cn/">北京科技大学</a><a href="{{ ustb.schoolUrl }}">{{ ustb.zh.area }}</a>信息安全专业（卓越计划）。</p>
       <p><strong>2027 年</strong>，我将进入<a href="{{ gaoling.schoolUrl }}">中国人民大学高瓴人工智能学院</a>直接攻读博士学位。</p>
       {% else %}
-      <p>I’m an undergraduate in the Information Security Elite Program at the <a href="https://www.ustb.edu.cn/">University of Science and Technology Beijing (USTB)</a>.</p>
+      <p>I’m an undergraduate in the Information Security Elite Program at the <a href="{{ ustb.schoolUrl }}">{{ ustb.area }}</a>, <a href="https://www.ustb.edu.cn/">University of Science and Technology Beijing (USTB)</a>.</p>
       <p>In <strong>2027</strong>, I’ll join the <a href="{{ gaoling.schoolUrl }}">Gaoling School of Artificial Intelligence</a> at Renmin University of China as a direct-entry Ph.D. student.</p>
       {% endif %}
     </div>
@@ -58,7 +59,6 @@
           <div>
             <h3>{{ degree.institution }}</h3>
             <p>
-              {% unless school.incoming or lang == 'zh' %}<a href="https://gcsxy.ustb.edu.cn/">National College for Excellent Engineers</a> · {% endunless %}
               {% if school.schoolUrl %}<a href="{{ school.schoolUrl }}">{{ degree.area }}</a>{% else %}{{ degree.area }}{% endif %}{% if degree.studyType %} · {{ degree.studyType }}{% endif %}
             </p>
           </div>
@@ -104,7 +104,12 @@
         <article>
           <h3>{{ project.title | escape }}</h3>
           {% if project.status %}<div class="meta">{{ project.status }}</div>{% endif %}
-          <p class="byline">{{ project.role }} · {{ project.dates }}</p>
+          {% assign role = project.role | escape %}
+          {% if entry.labUrl and project.lab %}
+            {% capture lab_link %}<a href="{{ entry.labUrl | escape }}">{{ project.lab | escape }}</a>{% endcapture %}
+            {% assign role = role | replace: project.lab, lab_link %}
+          {% endif %}
+          <p class="byline">{{ role }} · {{ project.dates }}</p>
           <p>{{ project.summary | escape }}</p>
         </article>
         {% endfor %}
