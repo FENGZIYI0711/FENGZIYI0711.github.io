@@ -1,12 +1,10 @@
 ---
-layout: archive
+layout: profile
 title: "CV"
 permalink: /cv/
 author_profile: false
 redirect_from:
   - /resume
 ---
-
-{% include base_path %}
 
 {% include cv-template.html %}

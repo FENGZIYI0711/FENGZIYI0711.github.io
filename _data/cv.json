@@ -5,7 +5,7 @@
     "email": "fengziyi0711@outlook.com",
     "phone": "",
     "website": "https://fengziyi0711.github.io",
-    "summary": "I study Information Security in the Elite Program at USTB. In 2027, I will join the Gaoling School of Artificial Intelligence at Renmin University of China as a direct-entry Ph.D. student. My research interests include large language models, neural network architectures, and AI security.",
+    "summary": "I study AI systems, with a focus on distributed training and optimization for multimodal large language models. I am an undergraduate in the Information Security Elite Program at USTB. In 2027, I will join the Gaoling School of Artificial Intelligence at Renmin University of China as a direct-entry Ph.D. student.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -47,6 +47,10 @@
   "awards": [
     {
       "title": "National Scholarship for Undergraduate Students",
+      "date": "2025–2026"
+    },
+    {
+      "title": "USTB Outstanding Merit Student (优秀三好学生)",
       "date": "2025–2026"
     },
     {
@@ -115,6 +119,8 @@
     {
       "name": "Research",
       "keywords": [
+        "AI Systems",
+        "Distributed Training and Optimization for Multimodal LLMs",
         "Large Language Models",
         "Neural Network Architectures",
         "AI Security"

@@ -1,374 +1,26 @@
 {% assign cv = site.data.cv %}
-
-<style>
-  .archive {
-    width: 100%;
-    margin: 0 auto;
-    float: none;
-    padding-right: 0;
-  }
-
-  @media (min-width: 80em) {
-    .archive {
-      width: 100%;
-    }
-  }
-
-  @media (min-width: 64em) {
-    .archive {
-      width: 100%;
-      padding-right: 0;
-    }
-  }
-
-  /* Custom overrides for better visual */
-  .page__title {
-    display: none;
-  }
-
-  .cv-container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1rem 0;
-  }
-
-  .cv-header {
-    text-align: center;
-    border-bottom: 3px solid var(--global-base-color);
-    padding-bottom: 1.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .cv-header h1 {
-    font-size: 2.2rem;
-    margin-bottom: 0.25rem;
-    color: var(--global-text-color);
-  }
-
-  .cv-header-label {
-    font-size: 1.1rem;
-    color: var(--global-text-color-light);
-    margin-bottom: 1rem;
-  }
-
-  .cv-contact-info {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
-    font-size: 0.95rem;
-  }
-
-  .cv-contact-item {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .cv-contact-item a {
-    color: var(--global-link-color);
-    text-decoration: none;
-  }
-
-  .cv-contact-item a:hover {
-    text-decoration: underline;
-  }
-
-  .cv-profiles {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 0.75rem;
-  }
-
-  .cv-profile-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--global-link-color);
-    text-decoration: none;
-    font-size: 0.95rem;
-  }
-
-  .cv-profile-item:hover {
-    text-decoration: underline;
-  }
-
-  .cv-section {
-    margin-bottom: 2.5rem;
-  }
-
-  .cv-section h2 {
-    font-size: 1.3rem;
-    border-bottom: 2px solid var(--global-base-color);
-    padding-bottom: 0.4rem;
-    margin-bottom: 1.2rem;
-    color: var(--global-text-color);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .cv-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .cv-item {
-    margin-bottom: 1.5rem;
-  }
-
-  .cv-item-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 0.3rem;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .cv-item-title {
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--global-text-color);
-  }
-
-  .cv-item-date {
-    font-size: 0.9rem;
-    color: var(--global-text-color-light);
-    white-space: nowrap;
-  }
-
-  .cv-item-subtitle {
-    font-size: 0.95rem;
-    color: var(--global-text-color-light);
-    margin-bottom: 0.4rem;
-  }
-
-  .cv-item-summary {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--global-text-color);
-  }
-
-  .cv-item-highlights {
-    margin-top: 0.5rem;
-    padding-left: 1.2rem;
-    font-size: 0.95rem;
-  }
-
-  .cv-item-highlights li {
-    margin-bottom: 0.3rem;
-    line-height: 1.5;
-  }
-
-  .cv-item-courses {
-    margin-top: 0.4rem;
-    font-size: 0.9rem;
-    color: var(--global-text-color-light);
-  }
-
-  .cv-skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.2rem;
-  }
-
-  .cv-skill-category h3 {
-    font-size: 1rem;
-    margin-bottom: 0.5rem;
-    color: var(--global-text-color);
-  }
-
-  .cv-skill-keywords {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .cv-skill-keyword {
-    background-color: var(--global-bg-color);
-    border: 1px solid var(--global-border-color);
-    padding: 0.2rem 0.6rem;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    color: var(--global-text-color);
-  }
-
-  .cv-languages {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-  }
-
-  .cv-language {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .cv-language-name {
-    font-weight: 700;
-    color: var(--global-text-color);
-  }
-
-  .cv-language-fluency {
-    font-size: 0.9rem;
-    color: var(--global-text-color-light);
-  }
-
-  .cv-interests {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.2rem;
-  }
-
-  .cv-interest h3 {
-    font-size: 1rem;
-    margin-bottom: 0.4rem;
-    color: var(--global-text-color);
-  }
-
-  .cv-interest-keywords {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .cv-interest-keyword {
-    background-color: var(--global-bg-color);
-    border: 1px solid var(--global-border-color);
-    padding: 0.2rem 0.6rem;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    color: var(--global-text-color);
-  }
-
-  .cv-download {
-    text-align: center;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--global-border-color);
-  }
-
-  .cv-download a {
-    display: inline-block;
-    padding: 0.6rem 1.5rem;
-    background-color: var(--global-base-color);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 4px;
-    font-size: 0.95rem;
-    transition: opacity 0.2s;
-  }
-
-  .cv-download a:hover {
-    opacity: 0.9;
-  }
-
-  @media print {
-    .cv-container {
-      max-width: 100%;
-      padding: 0;
-    }
-
-    .cv-header {
-      border-bottom-color: #333;
-    }
-
-    .cv-section h2 {
-      border-bottom-color: #333;
-    }
-
-    .cv-skill-keyword,
-    .cv-interest-keyword {
-      border: 1px solid #ccc;
-      background-color: transparent;
-    }
-
-    .masthead,
-    .page__footer,
-    .cv-download {
-      display: none !important;
-    }
-
-    .archive {
-      width: 100% !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-  }
-</style>
-
-<div class="cv-container">
-  <!-- Header -->
-  <div class="cv-section cv-header">
-    <h1>{{ cv.basics.name }}</h1>
-    {% if cv.basics.label %}
-    <div class="cv-header-label">{{ cv.basics.label }}</div>
-    {% endif %}
-
-    <div class="cv-contact-info">
-      {% if cv.basics.email %}
-      <div class="cv-contact-item">
-        <i class="fas fa-envelope"></i>
-        <a href="mailto:{{ cv.basics.email }}">{{ cv.basics.email }}</a>
-      </div>
-      {% endif %}
-
-      {% if cv.basics.phone %}
-      <div class="cv-contact-item">
-        <i class="fas fa-phone"></i> {{ cv.basics.phone }}
-      </div>
-      {% endif %}
-
-      {% if cv.basics.website %}
-      <div class="cv-contact-item">
-        <i class="fas fa-globe"></i>
-        <a href="{{ cv.basics.website }}" target="_blank">{{ cv.basics.website }}</a>
-      </div>
-      {% endif %}
-
-      {% if cv.basics.location.city %}
-      <div class="cv-contact-item">
-        <i class="fas fa-map-marker-alt"></i>
-        {{ cv.basics.location.city }}{% if cv.basics.location.region %}, {{ cv.basics.location.region }}{% endif %}
-      </div>
-      {% endif %}
+<div class="wrap cv-container">
+  <div class="cv-header">
+    <div class="heading">
+      <h1>{{ cv.basics.name }}</h1>
+      <button class="primary" id="print-cv" type="button">Print / Save PDF</button>
     </div>
-
-    {% if cv.basics.profiles.size > 0 %}
-    <div class="cv-profiles">
+    <p>{{ cv.basics.label }} · {{ cv.basics.location.city }}, {{ cv.basics.location.countryCode }}</p>
+    <div class="cv-contact-info">
+      <a href="mailto:{{ cv.basics.email }}">{{ cv.basics.email }}</a>
+      <a href="{{ cv.basics.website }}">{{ cv.basics.website | remove: "https://" }}</a>
       {% for profile in cv.basics.profiles %}
-      {% if profile.url %}
-      <a href="{{ profile.url }}" target="_blank" class="cv-profile-item">
-        {% assign net_lower = profile.network | downcase %}
-        {% if net_lower == 'google scholar' %}
-          <i class="ai ai-google-scholar"></i>
-        {% elsif net_lower == 'orcid' %}
-          <i class="ai ai-orcid"></i>
-        {% elsif net_lower == 'arxiv' %}
-          <i class="ai ai-arxiv"></i>
-        {% elsif net_lower == 'dblp' %}
-          <i class="ai ai-dblp"></i>
-        {% else %}
-          <i class="fab fa-{{ net_lower | replace: ' ', '-' }}"></i>
-        {% endif %}
-        {{ profile.network }}
-      </a>
+      {% if profile.url and profile.url != "" %}
+      <a href="{{ profile.url }}">{{ profile.network }}</a>
       {% endif %}
       {% endfor %}
     </div>
-    {% endif %}
   </div>
 
   {% if cv.basics.summary %}
   <!-- Summary -->
   <div class="cv-section">
-    <h2><i class="fas fa-user"></i> Summary</h2>
+    <h2>Summary</h2>
     <p class="cv-item-summary">{{ cv.basics.summary }}</p>
   </div>
   {% endif %}
@@ -376,7 +28,7 @@
   {% if cv.education.size > 0 %}
   <!-- Education -->
   <div class="cv-section">
-    <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+    <h2>Education</h2>
     <ul class="cv-list">
       {% for education in cv.education %}
       <li class="cv-item">
@@ -399,7 +51,7 @@
 
   {% if cv.submissions.size > 0 %}
   <div class="cv-section">
-    <h2><i class="fas fa-file-alt"></i> Selected Submissions</h2>
+    <h2>Selected Submissions</h2>
     <ul class="cv-list">
       {% for paper in cv.submissions %}
       <li class="cv-item">
@@ -414,7 +66,7 @@
 
   {% if cv.awards.size > 0 %}
   <div class="cv-section">
-    <h2><i class="fas fa-award"></i> Honors &amp; Awards</h2>
+    <h2>Honors &amp; Awards</h2>
     <ul class="cv-list">
       {% for award in cv.awards %}
       <li class="cv-item">
@@ -431,7 +83,7 @@
   {% if cv.work.size > 0 %}
   <!-- Work Experience -->
   <div class="cv-section">
-    <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+    <h2>Work Experience</h2>
     <ul class="cv-list">
       {% for work in cv.work %}
       <li class="cv-item">
@@ -459,7 +111,7 @@
   {% if cv.skills.size > 0 %}
   <!-- Skills -->
   <div class="cv-section">
-    <h2><i class="fas fa-tools"></i> Skills</h2>
+    <h2>Skills</h2>
     <div class="cv-skills">
       {% for skill in cv.skills %}
       <div class="cv-skill-category">
@@ -478,7 +130,7 @@
   {% if cv.publications.size > 0 %}
   <!-- Publications -->
   <div class="cv-section">
-    <h2><i class="fas fa-book"></i> Publications</h2>
+    <h2>Publications</h2>
     <ul class="cv-list">
       {% for publication in cv.publications %}
       <li class="cv-item">
@@ -492,7 +144,7 @@
         {% endif %}
         {% if publication.website %}
         <div class="cv-item-summary">
-          <a href="{{ publication.website }}" target="_blank">View Publication <i class="fas fa-external-link-alt" style="font-size:0.75em;"></i></a>
+          <a href="{{ publication.website }}" target="_blank">View Publication </a>
         </div>
         {% endif %}
       </li>
@@ -504,7 +156,7 @@
   {% if cv.presentations.size > 0 %}
   <!-- Presentations / Talks -->
   <div class="cv-section">
-    <h2><i class="fas fa-chalkboard-user"></i> Presentations</h2>
+    <h2>Presentations</h2>
     <ul class="cv-list">
       {% for talk in cv.presentations %}
       <li class="cv-item">
@@ -528,7 +180,7 @@
   {% if cv.teaching.size > 0 %}
   <!-- Teaching -->
   <div class="cv-section">
-    <h2><i class="fas fa-chalkboard-teacher"></i> Teaching</h2>
+    <h2>Teaching</h2>
     <ul class="cv-list">
       {% for teaching in cv.teaching %}
       <li class="cv-item">
@@ -552,7 +204,7 @@
   {% if cv.portfolio.size > 0 %}
   <!-- Portfolio / Projects -->
   <div class="cv-section">
-    <h2><i class="fas fa-folder-open"></i> Projects</h2>
+    <h2>Projects</h2>
     <ul class="cv-list">
       {% for item in cv.portfolio %}
       <li class="cv-item">
@@ -565,7 +217,7 @@
         {% endif %}
         {% if item.url %}
         <div class="cv-item-summary">
-          <a href="{{ item.url }}" target="_blank">View Project <i class="fas fa-external-link-alt" style="font-size:0.75em;"></i></a>
+          <a href="{{ item.url }}" target="_blank">View Project </a>
         </div>
         {% endif %}
       </li>
@@ -577,7 +229,7 @@
   {% if cv.languages.size > 0 %}
   <!-- Languages -->
   <div class="cv-section">
-    <h2><i class="fas fa-language"></i> Languages</h2>
+    <h2>Languages</h2>
     <div class="cv-languages">
       {% for language in cv.languages %}
       <div class="cv-language">
@@ -592,7 +244,7 @@
   {% if cv.interests.size > 0 %}
   <!-- Interests -->
   <div class="cv-section">
-    <h2><i class="fas fa-heart"></i> Interests</h2>
+    <h2>Interests</h2>
     <div class="cv-interests">
       {% for interest in cv.interests %}
       <div class="cv-interest">
@@ -613,7 +265,7 @@
   {% if cv.references.size > 0 %}
   <!-- References -->
   <div class="cv-section">
-    <h2><i class="fas fa-quote-left"></i> References</h2>
+    <h2>References</h2>
     <ul class="cv-list">
       {% for reference in cv.references %}
       <li class="cv-item">
@@ -627,9 +279,4 @@
   </div>
   {% endif %}
 
-  <div class="cv-download">
-    <a href="{{ base_path }}/files/cv.pdf" target="_blank">
-      <i class="fas fa-file-pdf"></i> Download CV as PDF
-    </a>
-  </div>
 </div>

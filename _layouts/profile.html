@@ -1,0 +1,53 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="icon" href="{{ site.baseurl }}/images/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" href="{{ site.baseurl }}/feed.xml" title="{{ site.title }} Feed">
+  <script>
+    const preference = window.matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = ['dark', 'light'].includes(savedTheme)
+      ? savedTheme : (preference.matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/profile.css">
+  <script defer src="{{ site.baseurl }}/assets/js/profile.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="{{ site.baseurl }}/">
+        <svg aria-hidden="true" width="31" height="32" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M1 9 16 1l15 8-15 8z"/><path opacity=".75" d="m1 16 4.5-2.4L16 19.2l10.5-5.6L31 16l-15 8z"/>
+          <path opacity=".5" d="m1 23 4.5-2.4L16 26.2l10.5-5.6L31 23l-15 8z"/>
+        </svg>{{ site.title }}
+      </a>
+      <nav aria-label="Main" id="navigation">
+        {% for link in site.data.navigation.main %}
+        <a href="{{ site.baseurl }}{{ link.url }}"{% if page.url == link.url or page.url == '/cv-json/' and link.url == '/cv/' %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+      <button type="button" id="theme" aria-label="Switch color theme">
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11 9.2 9.2 0 1 0 11 11Z"/></svg>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer class="wrap site-footer">
+    <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  {% include analytics.html %}
+</body>
+</html>

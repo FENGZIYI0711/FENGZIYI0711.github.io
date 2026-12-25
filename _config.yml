@@ -12,8 +12,8 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Ziyi Feng"
 title_separator          : "-"
 name                     : &name "Ziyi Feng"
-description              : &description "Ziyi Feng's academic portfolio — Undergraduate in Information Security at USTB, interested in LLMs and neural network architectures."   # Update this with a general description of your site, this is the default if not overridden by a page
-url                      : https://fengziyi0711.github.io/ # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
+description              : &description "Ziyi Feng studies AI systems, distributed training and optimization for multimodal large language models at USTB."   # Update this with a general description of your site, this is the default if not overridden by a page
+url                      : https://fengziyi0711.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "FENGZIYI0711/FENGZIYI0711.github.io"
@@ -26,7 +26,7 @@ author:
   avatar           : "profile.png"
   name             : "Ziyi Feng"
   pronouns         : # example: "she/her"  
-  bio              : "Undergraduate student in Information Security (Elite Program) at USTB. Research interests include large language models, neural network architectures, and AI security."
+  bio              : "Undergraduate student in Information Security (Elite Program) at USTB. I study AI systems and distributed training and optimization for multimodal large language models."
   location         : "Beijing, China"
   employer         : "University of Science and Technology Beijing"
   uri              : # URL
