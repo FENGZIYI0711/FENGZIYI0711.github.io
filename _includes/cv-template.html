@@ -100,9 +100,11 @@
     <ul class="cv-list">
       {% for paper in cv.submissions %}
       <li class="cv-item">
-        <div class="cv-item-title">{% if chinese %}{{ paper.zh.title }}{% else %}{{ paper.title | escape }}{% endif %}</div>
-        <div class="cv-item-subtitle">{% if chinese %}{{ paper.zh.venue }}{% else %}Submitted to the {{ paper.venue | escape }}{% endif %}</div>
-        <div class="cv-item-summary">{% if chinese %}{{ paper.zh.summary }}{{ paper.zh.results }}{% else %}{{ paper.summary | escape }} {{ paper.results | escape }}{% endif %}</div>
+        {% assign item = paper %}
+        {% if chinese %}{% assign item = paper.zh %}{% endif %}
+        <div class="cv-item-title">{{ item.title | escape }}</div>
+        <div class="cv-item-subtitle">{{ item.venue | escape }}</div>
+        <div class="cv-item-summary">{{ item.cvSummary | default: item.summary | escape }}</div>
       </li>
       {% endfor %}
     </ul>

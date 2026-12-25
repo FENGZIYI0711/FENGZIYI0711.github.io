@@ -33,10 +33,15 @@
       <p>I study <strong>AI systems</strong>, with a focus on distributed training and optimization for <strong>multimodal large language models</strong>.</p>
       {% endif %}
     </section>
+    {% assign project_count = cv.submissions.size | plus: site.data.research.projects.size %}
+    {% assign paper_count = cv.submissions.size %}
+    {% for entry in site.data.research.projects %}
+      {% if entry.en.status %}{% assign paper_count = paper_count | plus: 1 %}{% endif %}
+    {% endfor %}
     <div class="stats">
-      <a href="#projects"><b><span data-counter-target="4">4</span>+</b>{% if lang == 'zh' %}科研项目{% else %}Research Projects{% endif %}</a>
+      <a href="#projects"><b><span data-counter-target="{{ project_count }}">{{ project_count }}</span>+</b>{% if lang == 'zh' %}科研项目{% else %}Research Projects{% endif %}</a>
       <a href="#competitions"><b><span data-counter-target="10">10</span>+</b>{% if lang == 'zh' %}竞赛获奖{% else %}Competition Awards{% endif %}</a>
-      <a href="#projects"><b data-counter-target="3">3</b>{% if lang == 'zh' %}已投稿论文{% else %}Papers Submitted{% endif %}</a>
+      <a href="#projects"><b data-counter-target="{{ paper_count }}">{{ paper_count }}</b>{% if lang == 'zh' %}已投稿论文{% else %}Papers Submitted{% endif %}</a>
       <a href="#honors"><b data-counter-target="{{ cv.awards.size }}">{{ cv.awards.size }}</b>{% if lang == 'zh' %}荣誉与奖励{% else %}Honors &amp; Awards{% endif %}</a>
     </div>
     <div class="bio">
@@ -86,17 +91,12 @@
       <div class="timeline">
         {% for paper in cv.submissions %}
         <article>
-          {% if lang == 'zh' %}
-          <h3>{{ paper.zh.title }}</h3>
-          <div class="meta">{{ paper.zh.venue }}</div>
-          <p>{{ paper.zh.summary }}</p>
-          <p>{{ paper.zh.results }}</p>
-          {% else %}
-          <h3>{{ paper.title | escape }}</h3>
-          <div class="meta">Submitted to the {{ paper.venue | escape }}</div>
-          <p>{{ paper.summary | escape }}</p>
-          <p>{{ paper.results | escape }}</p>
-          {% endif %}
+          {% assign item = paper %}
+          {% if lang == 'zh' %}{% assign item = paper.zh %}{% endif %}
+          <h3>{{ item.title | escape }}</h3>
+          <div class="meta">{{ item.venue | escape }}</div>
+          <p>{{ item.summary | escape }}</p>
+          <p>{{ item.results | escape }}</p>
         </article>
         {% endfor %}
         {% for entry in site.data.research.projects %}

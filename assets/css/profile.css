@@ -228,22 +228,23 @@ html[lang="zh-CN"] .stats a { font-size: 15px; }
   .stats a { font-size: 10px; padding-inline: 2px; }
 }
 @media print {
-  @page { size: A4; margin: 12mm 15mm; }
+  @page { size: A4; margin: 10mm 12mm; }
   :root, :root[data-theme] { color-scheme: light; --paper: white; --ink: #1c3345; --body: #35423f; --muted: #43554f; --accent: #196c8e; --line: #cedbd4; }
   body { font-size: 9.5pt; line-height: 1.3; }
   .site-header, .site-footer, .actions, #print-cv, .sidebar, .skip, #particles-canvas { display: none; }
   .wrap { width: 100%; max-width: none; padding: 0; }
   .cv-header h1 { font-size: 26pt; }
   .cv-header p, .cv-contact-info, .cv-item-date, .cv-item-subtitle, .cv-item-title { font-size: 10pt; }
-  .cv-section { margin-top: 11px; padding-top: 8px; break-inside: avoid; }
-  .cv-section h2 { margin-bottom: 6px; font-size: 15pt; }
-  html[lang="en"] .cv-section { margin-top: 7px; padding-top: 5px; }
-  html[lang="en"] .cv-section h2 { margin-bottom: 4px; font-size: 14pt; }
+  .cv-section { margin-top: 7px; padding-top: 5px; break-inside: avoid; }
+  .cv-section h2 { margin-bottom: 4px; font-size: 14pt; }
+  .cv-item-subtitle + .cv-item-summary { margin-top: 3px; }
+  .cv-languages { grid-template-columns: 1fr 1.5fr; }
   .cv-list .cv-item + .cv-item { margin-top: 4px; }
   .cv-header p { margin-top: 4px; }
   .cv-skill-category, .cv-language, .cv-interest { display: grid; }
   .cv-skills, .cv-languages, .cv-interests { gap: 5px; }
-  html[lang="zh-CN"] .cv-interest { grid-template-columns: 21% 1fr; }
+  .cv-interest { grid-template-columns: 21% 1fr; }
+  .cv-language { grid-template-columns: max-content 1fr; gap: 12px; }
   .cv-item-header { flex-direction: row; }
   .home { display: block; }
   .block { padding-block: 18px; }

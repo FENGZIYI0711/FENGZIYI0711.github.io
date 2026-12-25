@@ -218,16 +218,32 @@
   "references": [],
   "submissions": [
     {
+      "title": "InCO-Drone: A Benchmark for Indoor Drone Perception",
+      "venue": "Co-author · Submitted to Neurocomputing",
+      "summary": "InCO-Drone tests how well object detectors handle the unusual viewpoints, motion blur and occlusion that drones encounter indoors. It includes 5,520 images from low-altitude flights in 29 indoor environments, with 79,889 annotated objects across 54 categories.",
+      "results": "All eight detectors performed worse on occluded objects. For YOLOv8s, mAP@50 dropped from 32.16% on the full test set to 26.00% on the occluded subset.",
+      "cvSummary": "The benchmark covers 54 object categories in 5,520 images from 29 indoor environments. All eight detectors evaluated scored lower on occluded objects.",
+      "zh": {
+        "title": "InCO-Drone：室内无人机视觉感知评测基准",
+        "venue": "共同作者 · 已投稿至 Neurocomputing",
+        "summary": "InCO-Drone 评估目标检测模型在室内无人机视角下应对运动模糊、遮挡等挑战的能力。研究团队使用无人机在 29 个室内环境中低空拍摄了 5,520 张图像，共标注 54 类、79,889 个目标实例。",
+        "results": "8 种检测器在目标被遮挡时表现均有下降。以 YOLOv8s 为例，其 mAP@50 从完整测试集上的 32.16% 降至遮挡子集上的 26.00%。",
+        "cvSummary": "该基准包含在 29 个室内环境中采集的 5,520 张无人机图像，覆盖 54 类目标。8 种检测器在遮挡子集上的表现均低于完整测试集。"
+      }
+    },
+    {
       "title": "SPADA: Shape-Aware Packing and Data Assignment for Hybrid-Attention Multimodal LLM Training",
-      "venue": "ACM International Conference on Supercomputing (ICS 2027)",
+      "venue": "Submitted to the ACM International Conference on Supercomputing (ICS 2027)",
       "summary": "Multimodal inputs with the same token count can take different amounts of time to process. SPADA predicts runtime from text lengths, image patch counts, and how linear attention splits sequences into chunks. It then packs and assigns samples to balance the workload across GPUs.",
       "results": "On 16–64 NVIDIA H20 GPUs, SPADA improved end-to-end training throughput by 7–39% over length-based Worst-Fit Decreasing (WFD) packing. CPU planning took less than 0.9% of each training step.",
       "zh": {
         "title": "SPADA：面向混合注意力多模态大模型训练的形状感知序列打包与数据分配",
         "venue": "已投稿至 ACM 国际超级计算大会（ICS 2027）",
         "summary": "即使词元数量相同，不同图文样本的处理时间也可能相差很大。SPADA 根据文本长度、图像分块数量和线性注意力的分块方式预测计算耗时，再据此打包和分配样本，减少 GPU 之间的相互等待。",
-        "results": "在 16 至 64 张 NVIDIA H20 GPU 上，与按序列长度打包的 WFD 基线相比，SPADA 将端到端训练吞吐量提升了 7% 至 39%，CPU 调度开销低于单步训练时间的 0.9%。"
-      }
+        "results": "在 16 至 64 张 NVIDIA H20 GPU 上，与按序列长度打包的 WFD 基线相比，SPADA 将端到端训练吞吐量提升了 7% 至 39%，CPU 调度开销低于单步训练时间的 0.9%。",
+        "cvSummary": "SPADA 根据预测耗时打包和分配样本，平衡多卡训练负载。在 16 至 64 张 NVIDIA H20 GPU 上，训练吞吐量较按序列长度打包的 WFD 基线提升了 7% 至 39%。"
+      },
+      "cvSummary": "SPADA balances training workloads across GPUs by predicting runtime before packing samples. On 16–64 NVIDIA H20 GPUs, throughput improved by 7–39% over length-based WFD packing."
     }
   ],
   "publications": [],
